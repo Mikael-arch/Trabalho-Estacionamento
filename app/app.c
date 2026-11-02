@@ -1,40 +1,89 @@
 #include <stdio.h>
+#include <stdbool.h>
 #include "tools.h"
 #include "car.h"
-#include <stdbool.h>
 
-// this is a simple app to show the program working
 int main()
 {
     double value = 0;
 
+    println("===========================================");
+    println("        SISTEMA DE ESTACIONAMENTO          ");
+    println("===========================================");
+
     do
     {
-        printf("digite o tamanho em metros do estacionamento>");
-        scanf("%f", &value);
+        println("\nDigite a extensao total do estacionamento (em metros):");
+        printf("> ");
+        
+        if (scanf("%lf", &value) != 1) {
+            limpar_buffer();
+            value = 0;
+            println("[!] Entrada invalida. Por favor, digite um numero.");
+            continue;
+        }
 
         if (value < 5.0)
         {
-            println("o valor é abaixo de um tamanho médio de um carro");
+            println("[!] O tamanho minimo necessario e de 5.0 metros.");
         }
     } while (value < 5.0);
+
     bool verify = true;
     do
     {
-        println("###Menu do estacionamento###");
-        println("1*")
+        int escolha;
+
+        println("\n===========================================");
+        println("               MENU PRINCIPAL              ");
+        println("===========================================");
+        println("  [1] Adicionar carro                      ");
+        println("  [2] Popular com carros                   ");
+        println("  [3] Listar carros do estacionamento      ");
+        println("  [4] Limpar estacionamento                ");
+        println("  [5] Remover carro                        ");
+        println("  [0] Encerrar programa                    ");
+        println("===========================================");
+        printf("Opcao desejada > ");
+
+        if (scanf("%d", &escolha) != 1) {
+            limpar_buffer();
+            println("\n[!] Entrada invalida! Digite um numero referente as opcoes.");
+            continue;
+        }
+
         switch (escolha)
         {
         case 1:
-            /* code */
+            /* Lógica para adicionar carro */
             break;
+
         case 2:
+            /* Lógica para popular com carros */
+            break;
+
+        case 3:
+            /* Lógica para listar carros */
+            break;
+
+        case 4:
+            /* Lógica para limpar estacionamento */
+            break;
+
+        case 5:
+            /* Lógica para remover carro */
+            break;
 
         case 0:
+            println("\nEncerrando o sistema...");
             verify = false;
-        default:
+            break;
 
+        default:
+            println("\n[!] Opcao invalida! Escolha um valor entre 0 e 5.");
             break;
         }
     } while (verify);
+
+    return 0;
 }
