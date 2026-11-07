@@ -34,7 +34,7 @@ int main()
     {
         int escolha;
 
-        println("\n===========================================");
+        println("===========================================");
         println("               MENU PRINCIPAL              ");
         println("===========================================");
         println("  [1] Adicionar carro                      ");

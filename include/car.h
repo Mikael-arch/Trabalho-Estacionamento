@@ -2,12 +2,9 @@
 #define CAR_H
 
 
-struct carro{
-    char placa[7];
+struct Carro{
     int id;
     float tamanho;
-    int ano;
-    char cor[10];
 };
 
 #endif
