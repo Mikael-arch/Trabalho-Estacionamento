@@ -1,6 +1,6 @@
 #ifndef TABELA_H
 #define TABELA_H
-
+#include <stdlib.h>
 #include "car.h"
 #include <stdbool.h>
 
