@@ -29,16 +29,13 @@ bool inserir(struct Carro c)
 struct No_Carro *tabela[11] = {NULL};
 struct No_Carro *buscar_carro(int k)
 {
-    struct No *p = tabela[h(k)];
     struct No_Carro *p = tabela[h(k)];
     while (p != NULL && p->carro.id != k)
         p = p->prox;
-    return p; /* NULL: nao achou */
     return p; 
 }
 bool remover(int id)
 {
-    struct No **pp = &tabela[h(id)];
     struct No_Carro **pp = &tabela[h(id)];
 
     while (*pp != NULL)
