@@ -1,9 +1,8 @@
 #ifndef TOOLS_H
 #define TOOLS_H
-#include <stdio.h>
-#include <stdlib.h>
 
 void println(char *texto);
 void limpar_buffer();
-
+int conversor_cm(double valor);
+double cm_para_metros(int cm);
 #endif
