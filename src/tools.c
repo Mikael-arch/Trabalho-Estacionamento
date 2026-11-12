@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include "tools.h"
-#include "car.h"
+
 
 void limpar_buffer() {
     int c;
@@ -9,4 +9,10 @@ void limpar_buffer() {
 void println(char *texto)
 {
     printf("%s\n", texto);
+}
+int conversor_cm(double valor) {
+    return (int)(valor * 100.0 + 0.5);
+}
+double cm_para_metros(int cm) {
+    return cm / 100.0;
 }

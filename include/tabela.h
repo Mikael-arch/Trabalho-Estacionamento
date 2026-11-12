@@ -1,13 +1,19 @@
 #ifndef TABELA_H
 #define TABELA_H
-#include "car.h"
 
-struct No{
+#include "car.h"
+#include <stdbool.h>
+
+struct No_Carro {
     struct Carro carro;
-    struct No *prox;
+    struct No_Carro *prox;
 };
-struct No *tabela[11]; 
-void inserir(struct Carro c);
-struct No *buscar(int k);
-int remover(int k);
+
+extern struct No_Carro *tabela[11];
+
+bool inserir(struct Carro c);
+struct No_Carro *buscar_carro(int k);
+bool remover(int k);
+int h(int k);
+
 #endif
