@@ -5,10 +5,11 @@
 #include "car.h"
 #include "arvore.h"
 #include "controller.h"
+#include "tabela.h"
 
 struct Arvore *arvore_via = NULL;
 struct Arvore *arvore_vagas = NULL;
-struct Carro *tabela_hash[11];
+struct No_Carro *tabela[11];
 struct No *trecho_vaga = NULL;
 struct No *trecho_via = NULL;
 int comprimento_total_cm = 0;
@@ -42,10 +43,7 @@ int main()
     comprimento_total_cm = conversor_cm(value);
 
     // Inicializa a tabela hash
-    for (int i = 0; i < 11; i++)
-    {
-        tabela_hash[i] = NULL;
-    }
+    inicializar_tabela(tabela);
 
     // Inicializa as arvores de via e vaga
     arvore_via = inicializar_arvore(comparar_via);
@@ -105,7 +103,6 @@ int main()
 
         case 5:
            fluxo_remover_carro();
-           verificar_fila_de_espera();
             break;
 
         case 0:

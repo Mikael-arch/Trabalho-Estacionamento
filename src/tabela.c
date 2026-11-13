@@ -26,7 +26,6 @@ bool inserir(struct Carro c)
 
     return true; 
 }
-struct No_Carro *tabela[11] = {NULL};
 struct No_Carro *buscar_carro(int k)
 {
     struct No_Carro *p = tabela[h(k)];
@@ -51,4 +50,11 @@ bool remover(int id)
     }
 
     return false;
+}
+void inicializar_tabela(struct No_Carro *tabela[])
+{
+    for (int i = 0; i < 11; i++)
+    {
+        tabela[i] = NULL;
+    }
 }

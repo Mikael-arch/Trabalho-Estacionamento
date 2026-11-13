@@ -10,10 +10,10 @@ struct No_Carro {
 };
 
 extern struct No_Carro *tabela[11];
-
 bool inserir(struct Carro c);
 struct No_Carro *buscar_carro(int k);
 bool remover(int k);
 int h(int k);
+void inicializar_tabela(struct No_Carro *tabela[]);
 
 #endif
