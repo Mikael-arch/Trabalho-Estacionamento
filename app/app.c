@@ -1,7 +1,17 @@
+
 #include <stdio.h>
 #include <stdbool.h>
 #include "tools.h"
 #include "car.h"
+#include "arvore.h"
+#include "controller.h"
+
+struct Arvore *arvore_via = NULL;
+struct Arvore *arvore_vagas = NULL;
+struct Carro *tabela_hash[11];
+struct No *trecho_vaga = NULL;
+struct No *trecho_via = NULL;
+int comprimento_total_cm = 0;
 
 int main()
 {
@@ -13,22 +23,43 @@ int main()
 
     do
     {
-        println("\nDigite a extensao total do estacionamento (em metros):");
+        println("Digite a extensao total do estacionamento (em metros):");
         printf("> ");
-        
-        if (scanf("%lf", &value) != 1) {
+
+        if (scanf("%lf", &value) != 1)
+        {
             limpar_buffer();
             value = 0;
-            println("[!] Entrada invalida. Por favor, digite um numero.");
+            println("Entrada invalida. Por favor, digite um numero.");
             continue;
         }
 
         if (value < 5.0)
         {
-            println("[!] O tamanho minimo necessario e de 5.0 metros.");
+            println("O tamanho minimo necessario e de 5.0 metros.");
         }
     } while (value < 5.0);
+    comprimento_total_cm = conversor_cm(value);
 
+    // Inicializa a tabela hash
+    for (int i = 0; i < 11; i++)
+    {
+        tabela_hash[i] = NULL;
+    }
+
+    // Inicializa as arvores de via e vaga
+    arvore_via = inicializar_arvore(comparar_via);
+    arvore_vagas = inicializar_arvore(comparar_vagas);
+
+    // Cria o trecho inicial para a arvore da Via
+    trecho_via = incializar_no(-1,comprimento_total_cm, 0);
+
+    //Cria o trecho correspondente para a arvore de Vagas livres
+    trecho_vaga = incializar_no(-1,comprimento_total_cm, 0);
+
+    //Inserindo o No na sua devida arvore
+    inserir_no_arvore(arvore_via, trecho_via);
+    inserir_no_arvore(arvore_vagas, trecho_vaga);
     bool verify = true;
     do
     {
@@ -46,41 +77,44 @@ int main()
         println("===========================================");
         printf("Opcao desejada > ");
 
-        if (scanf("%d", &escolha) != 1) {
+        if (scanf("%d", &escolha) != 1)
+        {
             limpar_buffer();
-            println("\n[!] Entrada invalida! Digite um numero referente as opcoes.");
+            println("Entrada invalida! Digite um numero referente as opcoes.");
             continue;
         }
 
         switch (escolha)
         {
         case 1:
-            /* Lógica para adicionar carro */
+            printf("%d", comprimento_total_cm);
+            fluxo_adicionar_carro();
             break;
 
         case 2:
-            /* Lógica para popular com carros */
+            //fluxo_popular_carros();
             break;
 
         case 3:
-            /* Lógica para listar carros */
+            fluxo_listar_carros();
             break;
 
         case 4:
-            /* Lógica para limpar estacionamento */
+           // fluxo_limpar_estacionamento();
             break;
 
         case 5:
-            /* Lógica para remover carro */
+           fluxo_remover_carro();
+           verificar_fila_de_espera();
             break;
 
         case 0:
-            println("\nEncerrando o sistema...");
+            println("Encerrando o sistema...");
             verify = false;
             break;
 
         default:
-            println("\n[!] Opcao invalida! Escolha um valor entre 0 e 5.");
+            println("Opcao invalida, Escolha um valor entre 0 e 5.");
             break;
         }
     } while (verify);
