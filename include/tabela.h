@@ -15,5 +15,6 @@ struct No_Carro *buscar_carro(int k);
 bool remover(int k);
 int h(int k);
 void inicializar_tabela(struct No_Carro *tabela[]);
+bool verificar_carro(struct No_Carro *tabela, int id);
 
 #endif

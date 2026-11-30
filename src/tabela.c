@@ -58,3 +58,15 @@ void inicializar_tabela(struct No_Carro *tabela[])
         tabela[i] = NULL;
     }
 }
+bool verificar_carro(struct No_Carro *tabela, int id){
+    while (tabela != NULL)
+    {
+        if (tabela->carro.id == id)
+        {
+            println("Ja existe um veiculo com esse id no sistema.");
+            return true;
+        }
+        tabela = tabela->prox;
+    }
+    return false;
+}
