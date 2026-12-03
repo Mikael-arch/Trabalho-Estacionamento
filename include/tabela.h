@@ -4,7 +4,8 @@
 #include "car.h"
 #include <stdbool.h>
 
-struct No_Carro {
+struct No_Carro
+{
     struct Carro carro;
     struct No_Carro *prox;
 };
@@ -16,5 +17,6 @@ bool remover(int k);
 int h(int k);
 void inicializar_tabela(struct No_Carro *tabela[]);
 bool verificar_carro(struct No_Carro *tabela, int id);
-
+void imprimir_fator_carga();
+void fluxo_listar_tabela();
 #endif
