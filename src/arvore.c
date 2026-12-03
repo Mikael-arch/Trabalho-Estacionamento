@@ -35,27 +35,35 @@ void rot_direita(struct Arvore *a, struct No *x)
     y->dir = x;
     x->pai = y;
 }
-void vizinho_esquerdo(struct No *raiz, struct No *nil, int posi_alvo, struct No **melhor_encontro) {
-    if (raiz == nil || raiz == NULL) return;
+void vizinho_esquerdo(struct No *raiz, struct No *nil, int posi, struct No **melhor_encontro)
+{
+    if (raiz == nil || raiz == NULL)
+        return;
 
-    vizinho_esquerdo(raiz->esq, nil, posi_alvo, melhor_encontro);
+    vizinho_esquerdo(raiz->esq, nil, posi, melhor_encontro);
 
-    
-    if (raiz->posi + raiz->tamanho == posi_alvo) {
+    if (raiz->posi + raiz->tamanho == posi)
+    {
         *melhor_encontro = raiz;
     }
 
-    vizinho_esquerdo(raiz->dir, nil, posi_alvo, melhor_encontro);
+    vizinho_esquerdo(raiz->dir, nil, posi, melhor_encontro);
 }
-struct No *buscar_no_vaga(struct No *raiz, struct No *nil, int tamanho, int posi) {
+struct No *buscar_no_vaga(struct No *raiz, struct No *nil, int tamanho, int posi)
+{
     struct No *atual = raiz;
-    while (atual != nil && atual != NULL) {
-        if (atual->tamanho == tamanho && atual->posi == posi) {
+    while (atual != nil && atual != NULL)
+    {
+        if (atual->tamanho == tamanho && atual->posi == posi)
+        {
             return atual;
         }
-        if (tamanho < atual->tamanho || (tamanho == atual->tamanho && posi < atual->posi)) {
+        if (tamanho < atual->tamanho || (tamanho == atual->tamanho && posi < atual->posi))
+        {
             atual = atual->esq;
-        } else {
+        }
+        else
+        {
             atual = atual->dir;
         }
     }
@@ -195,9 +203,11 @@ struct Arvore *inicializar_arvore(int (*comparar)(struct No *a, struct No *b))
 
     return a;
 }
-struct No *inicializar_no(int id, int tamanho, int posi){
+struct No *inicializar_no(int id, int tamanho, int posi)
+{
     struct No *novo = (struct No *)malloc(sizeof(struct No));
-    if(novo == NULL){
+    if (novo == NULL)
+    {
         println("erro ao alocar memoria no inicializador do no");
         return NULL;
     }
@@ -216,7 +226,7 @@ struct No *buscar_vaga(struct Arvore *a, int tamanho)
     {
         if (x->tamanho >= tamanho)
         {
-            
+
             melhor = x;
 
             x = x->esq;
@@ -375,4 +385,26 @@ void remover_no_arvore(struct Arvore *a, struct No *z)
     }
 
     free(z);
+}
+struct No *buscar_no_via(struct No *raiz, struct No *nil, int posi)
+{
+    struct No *atual = raiz;
+
+    while (atual != nil)
+    {
+        if (posi == atual->posi)
+        {
+            return atual; 
+        }
+        else if (posi < atual->posi)
+        {
+            atual = atual->esq;
+        }
+        else
+        {
+            atual = atual->dir;
+        }
+    }
+
+    return nil; 
 }
