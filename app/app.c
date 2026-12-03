@@ -2,10 +2,10 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include "tools.h"
-#include "car.h"
 #include "arvore.h"
 #include "controller.h"
 #include "tabela.h"
+#include "estacionar.h"
 
 struct Arvore *arvore_via = NULL;
 struct Arvore *arvore_vagas = NULL;
@@ -50,10 +50,10 @@ int main()
     arvore_vagas = inicializar_arvore(comparar_vagas);
 
     // Cria o trecho inicial para a arvore da Via
-    trecho_via = incializar_no(-1,comprimento_total_cm, 0);
+    trecho_via = inicializar_no(-1,comprimento_total_cm, 0);
 
     //Cria o trecho correspondente para a arvore de Vagas livres
-    trecho_vaga = incializar_no(-1,comprimento_total_cm, 0);
+    trecho_vaga = inicializar_no(-1,comprimento_total_cm, 0);
 
     //Inserindo o No na sua devida arvore
     inserir_no_arvore(arvore_via, trecho_via);
@@ -69,7 +69,7 @@ int main()
         println("  [1] Adicionar carro                      ");
         println("  [2] Popular com carros                   ");
         println("  [3] Listar carros do estacionamento      ");
-        println("  [4] Limpar estacionamento                ");
+        println("  [4] Listar tabela Hash                   ");
         println("  [5] Remover carro                        ");
         println("  [0] Encerrar programa                    ");
         println("===========================================");
@@ -98,7 +98,7 @@ int main()
             break;
 
         case 4:
-           // fluxo_limpar_estacionamento();
+            fluxo_listar_tabela();
             break;
 
         case 5:
