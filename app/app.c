@@ -106,6 +106,8 @@ int main()
             break;
 
         case 0:
+            println("liberando tabela...");
+            liberar_tabela();
             println("Encerrando o sistema...");
             verify = false;
             break;

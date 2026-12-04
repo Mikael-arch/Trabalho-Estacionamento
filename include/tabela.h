@@ -19,4 +19,6 @@ void inicializar_tabela(struct No_Carro *tabela[]);
 bool verificar_carro(struct No_Carro *tabela, int id);
 void imprimir_fator_carga();
 void fluxo_listar_tabela();
+void liberar_tabela();
+
 #endif

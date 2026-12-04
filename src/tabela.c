@@ -29,6 +29,7 @@ bool inserir(struct Carro c)
 struct No_Carro *buscar_carro(int k)
 {
     struct No_Carro *p = tabela[h(k)];
+
     while (p != NULL && p->carro.id != k)
         p = p->prox;
     return p;
@@ -77,7 +78,25 @@ void imprimir_fator_carga()
     println("");
     printf("fator de carga: %.2lf\n", calcular_fator_carga(quantidade));
 }
-void fluxo_listar_tabela(){
+void liberar_tabela()
+{
+    for (int i = 0; i < 11; i++)
+    {
+        struct No_Carro *atual = tabela[i];
+
+        while (atual != NULL)
+        {
+            struct No_Carro *aux = atual;
+
+            atual = atual->prox;
+            free(aux);
+            aux = NULL;
+        }
+        tabela[i] = NULL;
+    }
+}
+void fluxo_listar_tabela()
+{
     for (int i = 0; i < 11; i++)
     {
         struct No_Carro *atual = tabela[i];

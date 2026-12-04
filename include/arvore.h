@@ -37,8 +37,9 @@ struct No *buscar_minimo(struct Arvore *a, struct No *x);
 struct Arvore *inicializar_arvore(int (*comparar)(struct No *a, struct No *b));
 struct No *inicializar_no(int id, int tamanho, int posi);
 
-void vizinho_esquerdo(struct No *raiz, struct No *nil, int posi_alvo, struct No **melhor_encontro);
+void vizinho_esquerdo(struct No *raiz, struct No *nil, int posi, struct No **melhor_encontro);
 // Rotações
 void rot_esquerda(struct Arvore *a, struct No *x);
 void rot_direita(struct Arvore *a, struct No *x);
+
 #endif
