@@ -108,6 +108,9 @@ int main()
         case 0:
             println("liberando tabela...");
             liberar_tabela();
+            println("liberando arvore...");
+            liberar_arvore(arvore_vagas, arvore_vagas->raiz);
+            liberar_arvore(arvore_via, arvore_via->raiz);
             println("Encerrando o sistema...");
             verify = false;
             break;
