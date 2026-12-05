@@ -90,7 +90,7 @@ void liberar_tabela()
 
             atual = atual->prox;
             free(aux);
-            aux = NULL;
+            aux  = NULL;
         }
         tabela[i] = NULL;
     }

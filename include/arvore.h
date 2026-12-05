@@ -22,7 +22,9 @@ struct No *buscar_no_vaga(struct No *raiz, struct No *nil, int tamanho, int posi
 int comparar_via(struct No *a, struct No *b);
 int comparar_vagas(struct No *a, struct No *b);
 struct No *buscar_no_via(struct No *raiz, struct No *nil, int posi);
-void liberar_arvore(struct Arvore *a, struct No *b);
+void liberar_no(struct Arvore *a, struct No *b);
+void liberar_arvore(struct Arvore *a);
+void percurso_ordem(struct Arvore *a, struct No *z);
 
 //essencial 
 void corrigir_insercao(struct Arvore *a, struct No *z);

@@ -394,7 +394,7 @@ struct No *buscar_no_via(struct No *raiz, struct No *nil, int posi)
     {
         if (posi == atual->posi)
         {
-            return atual; 
+            return atual;
         }
         else if (posi < atual->posi)
         {
@@ -406,5 +406,36 @@ struct No *buscar_no_via(struct No *raiz, struct No *nil, int posi)
         }
     }
 
-    return nil; 
+    return nil;
+}
+void liberar_no(struct Arvore *a, struct No *b)
+{
+    if (b == a->nil)
+        return;
+
+    liberar_no(a, b->esq);
+    liberar_no(a, b->dir);
+
+    free(b);
+}
+void liberar_arvore(struct Arvore *a)
+{
+    if(a == NULL)
+       return;
+
+    liberar_no(a, a->raiz);
+
+    free(a->nil);
+    free(a);
+}
+
+void percurso_ordem(struct Arvore *a, struct No *z)
+{
+
+    if (z == a->nil)
+        return;
+
+    percurso_ordem(a, z->esq);
+    printf("%d [%s] %.2lf", z->id, z->cor == VERMELHO ? "RED" : "BLACK", cm_para_metros(z->tamanho));
+    percurso_ordem(a, z->dir);
 }

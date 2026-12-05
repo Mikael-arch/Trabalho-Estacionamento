@@ -99,6 +99,8 @@ int main()
 
         case 4:
             fluxo_listar_tabela();
+            println("");
+            percurso_ordem(arvore_via, arvore_via->raiz);
             break;
 
         case 5:
@@ -106,12 +108,13 @@ int main()
             break;
 
         case 0:
+            println("Encerrando o sistema...");
             println("liberando tabela...");
             liberar_tabela();
             println("liberando arvore...");
-            liberar_arvore(arvore_vagas, arvore_vagas->raiz);
-            liberar_arvore(arvore_via, arvore_via->raiz);
-            println("Encerrando o sistema...");
+            liberar_arvore(arvore_vagas);
+            liberar_arvore(arvore_via);
+
             verify = false;
             break;
 
