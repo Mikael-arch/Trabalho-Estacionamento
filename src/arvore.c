@@ -439,11 +439,7 @@ void liberar_no(struct Arvore *a, struct No *b)
 
     free(b);
 }
-/**
- * @brief Libera a árvore
- * 
- * @param a Árvore Rubro-Negra seja arvore_via ou arvore_vaga
- */
+
 void liberar_arvore(struct Arvore *a)
 {
     if (a == NULL)
