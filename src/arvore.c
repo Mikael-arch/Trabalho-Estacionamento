@@ -3,6 +3,10 @@
 #include "arvore.h"
 #include "tools.h"
 
+#define COR_VERMELHA "\033[1;31m"
+#define COR_PRETA    "\033[1;90m"
+#define COR_RESET    "\033[0m"
+
 void rot_esquerda(struct Arvore *a, struct No *x)
 {
     struct No *y = x->dir;
@@ -35,6 +39,7 @@ void rot_direita(struct Arvore *a, struct No *x)
     y->dir = x;
     x->pai = y;
 }
+
 void vizinho_esquerdo(struct No *raiz, struct No *nil, int posi, struct No **melhor_encontro)
 {
     if (raiz == nil || raiz == NULL)
@@ -49,6 +54,7 @@ void vizinho_esquerdo(struct No *raiz, struct No *nil, int posi, struct No **mel
 
     vizinho_esquerdo(raiz->dir, nil, posi, melhor_encontro);
 }
+
 struct No *buscar_no_vaga(struct No *raiz, struct No *nil, int tamanho, int posi)
 {
     struct No *atual = raiz;
@@ -69,6 +75,7 @@ struct No *buscar_no_vaga(struct No *raiz, struct No *nil, int tamanho, int posi
     }
     return NULL;
 }
+
 void corrigir_insercao(struct Arvore *a, struct No *z)
 {
     while (z->pai->cor == VERMELHO)
@@ -120,30 +127,9 @@ void corrigir_insercao(struct Arvore *a, struct No *z)
     }
     a->raiz->cor = PRETO;
 }
-int comparar_via(struct No *a, struct No *b)
-{
-    if (a->posi < b->posi)
-        return -1;
-    if (a->posi > b->posi)
-        return 1;
-    return 0;
-}
-int comparar_vagas(struct No *a, struct No *b)
-{
 
-    if (a->tamanho < b->tamanho)
-        return -1;
-    if (a->tamanho > b->tamanho)
-        return 1;
-
-    if (a->posi < b->posi)
-        return -1;
-    if (a->posi > b->posi)
-        return 1;
-
-    return 0;
-}
-void inserir_no_arvore(struct Arvore *a, struct No *n)
+// Inserção específica da árvore da VIA (ordenada por posi)
+void inserir_no_via(struct Arvore *a, struct No *n)
 {
     struct No *y = a->nil;
     struct No *x = a->raiz;
@@ -151,8 +137,7 @@ void inserir_no_arvore(struct Arvore *a, struct No *n)
     while (x != a->nil)
     {
         y = x;
-
-        if (a->comparar(n, x) < 0)
+        if (n->posi < x->posi)
             x = x->esq;
         else
             x = x->dir;
@@ -161,7 +146,7 @@ void inserir_no_arvore(struct Arvore *a, struct No *n)
     n->pai = y;
     if (y == a->nil)
         a->raiz = n;
-    else if (a->comparar(n, y) < 0)
+    else if (n->posi < y->posi)
         y->esq = n;
     else
         y->dir = n;
@@ -172,8 +157,38 @@ void inserir_no_arvore(struct Arvore *a, struct No *n)
 
     corrigir_insercao(a, n);
 }
-// criador de arvores rubro negras
-struct Arvore *inicializar_arvore(int (*comparar)(struct No *a, struct No *b))
+
+void inserir_no_vaga(struct Arvore *a, struct No *n)
+{
+    struct No *y = a->nil;
+    struct No *x = a->raiz;
+
+    while (x != a->nil)
+    {
+        y = x;
+        if (n->tamanho < x->tamanho || (n->tamanho == x->tamanho && n->posi < x->posi))
+            x = x->esq;
+        else
+            x = x->dir;
+    }
+
+    n->pai = y;
+    if (y == a->nil)
+        a->raiz = n;
+    else if (n->tamanho < y->tamanho || (n->tamanho == y->tamanho && n->posi < y->posi))
+        y->esq = n;
+    else
+        y->dir = n;
+
+    n->esq = a->nil;
+    n->dir = a->nil;
+    n->cor = VERMELHO;
+
+    corrigir_insercao(a, n);
+}
+
+
+struct Arvore *inicializar_arvore()
 {
     struct Arvore *a = (struct Arvore *)malloc(sizeof(struct Arvore));
     if (a == NULL)
@@ -199,10 +214,9 @@ struct Arvore *inicializar_arvore(int (*comparar)(struct No *a, struct No *b))
 
     a->raiz = a->nil;
 
-    a->comparar = comparar;
-
     return a;
 }
+
 struct No *inicializar_no(int id, int tamanho, int posi)
 {
     struct No *novo = (struct No *)malloc(sizeof(struct No));
@@ -217,6 +231,7 @@ struct No *inicializar_no(int id, int tamanho, int posi)
 
     return novo;
 }
+/*@brief*/
 struct No *buscar_vaga(struct Arvore *a, int tamanho)
 {
     struct No *x = a->raiz;
@@ -226,14 +241,11 @@ struct No *buscar_vaga(struct Arvore *a, int tamanho)
     {
         if (x->tamanho >= tamanho)
         {
-
             melhor = x;
-
             x = x->esq;
         }
         else
         {
-
             x = x->dir;
         }
     }
@@ -386,6 +398,7 @@ void remover_no_arvore(struct Arvore *a, struct No *z)
 
     free(z);
 }
+
 struct No *buscar_no_via(struct No *raiz, struct No *nil, int posi)
 {
     struct No *atual = raiz;
@@ -408,6 +421,14 @@ struct No *buscar_no_via(struct No *raiz, struct No *nil, int posi)
 
     return nil;
 }
+/**
+ * @brief Realiza a liberação dos nós da árvore.
+ * 
+ * Libera os nós da esquerda e da direita, de forma recursiva.
+ * 
+ * @param a Árvore Rubro-Negra seja arvore_via ou arvore_vaga
+ * @param b Nó que sera removido.
+ */
 void liberar_no(struct Arvore *a, struct No *b)
 {
     if (b == a->nil)
@@ -418,10 +439,15 @@ void liberar_no(struct Arvore *a, struct No *b)
 
     free(b);
 }
+/**
+ * @brief Libera a árvore
+ * 
+ * @param a Árvore Rubro-Negra seja arvore_via ou arvore_vaga
+ */
 void liberar_arvore(struct Arvore *a)
 {
-    if(a == NULL)
-       return;
+    if (a == NULL)
+        return;
 
     liberar_no(a, a->raiz);
 
@@ -429,13 +455,48 @@ void liberar_arvore(struct Arvore *a)
     free(a);
 }
 
-void percurso_ordem(struct Arvore *a, struct No *z)
+void imprimir_mapa_aux(struct Arvore *a, struct No *z, char *prefixo, int eh_esquerdo, int eh_raiz)
 {
-
     if (z == a->nil)
         return;
 
-    percurso_ordem(a, z->esq);
-    printf("%d [%s] %.2lf", z->id, z->cor == VERMELHO ? "RED" : "BLACK", cm_para_metros(z->tamanho));
-    percurso_ordem(a, z->dir);
+    char novo_prefixo[512];
+
+    // 1. Imprime a subárvore DIREITA primeiro (aparece no topo)
+    if (eh_raiz) {
+        snprintf(novo_prefixo, sizeof(novo_prefixo), "    ");
+    } else {
+        snprintf(novo_prefixo, sizeof(novo_prefixo), "%s%s", prefixo, eh_esquerdo ? "│   " : "    ");
+    }
+    imprimir_mapa_aux(a, z->dir, novo_prefixo, 0, 0);
+
+    // 2. Imprime o NÓ ATUAL
+    if (eh_raiz) {
+        printf("── ");
+    } else {
+        printf("%s%s", prefixo, eh_esquerdo ? "└── " : "┌── ");
+    }
+
+    if (z->cor == VERMELHO) {
+        printf(COR_VERMELHA "%d [RED] %.2lf" COR_RESET "\n", z->id, cm_para_metros(z->tamanho));
+    } else {
+        printf(COR_PRETA "%d [BLACK] %.2lf" COR_RESET "\n", z->id, cm_para_metros(z->tamanho));
+    }
+
+    // 3. Imprime a subárvore ESQUERDA por último (aparece embaixo)
+    if (eh_raiz) {
+        snprintf(novo_prefixo, sizeof(novo_prefixo), "    ");
+    } else {
+        snprintf(novo_prefixo, sizeof(novo_prefixo), "%s%s", prefixo, eh_esquerdo ? "    " : "│   ");
+    }
+    imprimir_mapa_aux(a, z->esq, novo_prefixo, 1, 0);
+}
+
+void imprimir_mapa(struct Arvore *a)
+{
+    if (a->raiz == a->nil) {
+        printf("(Arvore vazia)\n");
+        return;
+    }
+    imprimir_mapa_aux(a, a->raiz, "", 0, 1);
 }

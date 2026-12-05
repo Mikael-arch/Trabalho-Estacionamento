@@ -94,6 +94,7 @@ void liberar_tabela()
         }
         tabela[i] = NULL;
     }
+    quantidade = 0;
 }
 void fluxo_listar_tabela()
 {

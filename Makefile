@@ -4,7 +4,7 @@ INCLUDES := -I ./include
 
 CFLAGS_RELEASE := -Wall -Wextra -O2
 CFLAGS_DEBUG   := -Wall -Wextra -g -O0
-CFLAGS_FULL    := -Wall -Wextra -Wpedantic -g3 -ggdb3 -O0
+CFLAGS_FULL    := -Wall -Wextra -pedantic -g3 -ggdb3 -O0
 
 # Diretórios
 APP_SRC   := ./app/app.c

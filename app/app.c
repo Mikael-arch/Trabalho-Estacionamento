@@ -7,11 +7,10 @@
 #include "tabela.h"
 #include "estacionar.h"
 
+
 struct Arvore *arvore_via = NULL;
 struct Arvore *arvore_vagas = NULL;
 struct No_Carro *tabela[11];
-struct No *trecho_vaga = NULL;
-struct No *trecho_via = NULL;
 int comprimento_total_cm = 0;
 
 int main()
@@ -46,18 +45,12 @@ int main()
     inicializar_tabela(tabela);
 
     // Inicializa as arvores de via e vaga
-    arvore_via = inicializar_arvore(comparar_via);
-    arvore_vagas = inicializar_arvore(comparar_vagas);
+    arvore_via = inicializar_arvore();
+    arvore_vagas = inicializar_arvore();
 
-    // Cria o trecho inicial para a arvore da Via
-    trecho_via = inicializar_no(-1,comprimento_total_cm, 0);
-
-    //Cria o trecho correspondente para a arvore de Vagas livres
-    trecho_vaga = inicializar_no(-1,comprimento_total_cm, 0);
-
-    //Inserindo o No na sua devida arvore
-    inserir_no_arvore(arvore_via, trecho_via);
-    inserir_no_arvore(arvore_vagas, trecho_vaga);
+    // Inserindo o No na sua devida arvore
+    inserir_no_via(arvore_via, inicializar_no(-1, comprimento_total_cm, 0));
+    inserir_no_vaga(arvore_vagas, inicializar_no(-1, comprimento_total_cm, 0));
     bool verify = true;
     do
     {
@@ -71,6 +64,7 @@ int main()
         println("  [3] Listar carros do estacionamento      ");
         println("  [4] Listar tabela Hash                   ");
         println("  [5] Remover carro                        ");
+        println("  [6] Limpar Estacionamento                ");
         println("  [0] Encerrar programa                    ");
         println("===========================================");
         printf("Opcao desejada > ");
@@ -90,7 +84,7 @@ int main()
             break;
 
         case 2:
-            //fluxo_popular_carros();
+            // fluxo_popular_carros();
             break;
 
         case 3:
@@ -100,11 +94,14 @@ int main()
         case 4:
             fluxo_listar_tabela();
             println("");
-            percurso_ordem(arvore_via, arvore_via->raiz);
+            imprimir_mapa(arvore_vagas);
             break;
 
         case 5:
-           fluxo_remover_carro();
+            fluxo_remover_carro();
+            break;
+        case 6:
+            fluxo_limpar_estacionamento();
             break;
 
         case 0:
