@@ -3,10 +3,6 @@
 #include "arvore.h"
 #include "tools.h"
 
-#define COR_VERMELHA "\033[1;31m"
-#define COR_PRETA    "\033[1;90m"
-#define COR_RESET    "\033[0m"
-
 void rot_esquerda(struct Arvore *a, struct No *x)
 {
     struct No *y = x->dir;
@@ -38,21 +34,6 @@ void rot_direita(struct Arvore *a, struct No *x)
         x->pai->esq = y;
     y->dir = x;
     x->pai = y;
-}
-
-void vizinho_esquerdo(struct No *raiz, struct No *nil, int posi, struct No **melhor_encontro)
-{
-    if (raiz == nil || raiz == NULL)
-        return;
-
-    vizinho_esquerdo(raiz->esq, nil, posi, melhor_encontro);
-
-    if (raiz->posi + raiz->tamanho == posi)
-    {
-        *melhor_encontro = raiz;
-    }
-
-    vizinho_esquerdo(raiz->dir, nil, posi, melhor_encontro);
 }
 
 struct No *buscar_no_vaga(struct No *raiz, struct No *nil, int tamanho, int posi)
@@ -128,7 +109,6 @@ void corrigir_insercao(struct Arvore *a, struct No *z)
     a->raiz->cor = PRETO;
 }
 
-// Inserção específica da árvore da VIA (ordenada por posi)
 void inserir_no_via(struct Arvore *a, struct No *n)
 {
     struct No *y = a->nil;
@@ -186,7 +166,6 @@ void inserir_no_vaga(struct Arvore *a, struct No *n)
 
     corrigir_insercao(a, n);
 }
-
 
 struct Arvore *inicializar_arvore()
 {
@@ -423,9 +402,9 @@ struct No *buscar_no_via(struct No *raiz, struct No *nil, int posi)
 }
 /**
  * @brief Realiza a liberação dos nós da árvore.
- * 
+ *
  * Libera os nós da esquerda e da direita, de forma recursiva.
- * 
+ *
  * @param a Árvore Rubro-Negra seja arvore_via ou arvore_vaga
  * @param b Nó que sera removido.
  */
@@ -456,43 +435,78 @@ void imprimir_mapa_aux(struct Arvore *a, struct No *z, char *prefixo, int eh_esq
     if (z == a->nil)
         return;
 
-    char novo_prefixo[512];
+    char novo_prefixo[256];
 
-    // 1. Imprime a subárvore DIREITA primeiro (aparece no topo)
-    if (eh_raiz) {
-        snprintf(novo_prefixo, sizeof(novo_prefixo), "    ");
-    } else {
-        snprintf(novo_prefixo, sizeof(novo_prefixo), "%s%s", prefixo, eh_esquerdo ? "│   " : "    ");
-    }
-    imprimir_mapa_aux(a, z->dir, novo_prefixo, 0, 0);
-
-    // 2. Imprime o NÓ ATUAL
-    if (eh_raiz) {
-        printf("── ");
-    } else {
-        printf("%s%s", prefixo, eh_esquerdo ? "└── " : "┌── ");
+    // Subárvore direita (impressa acima)
+    if (z->dir != a->nil)
+    {
+        snprintf(novo_prefixo, sizeof(novo_prefixo), "%s%s",
+                 prefixo, (eh_raiz ? "   " : (eh_esquerdo ? "|   " : "    ")));
+        imprimir_mapa_aux(a, z->dir, novo_prefixo, 0, 0);
     }
 
-    if (z->cor == VERMELHO) {
-        printf(COR_VERMELHA "%d [RED] %.2lf" COR_RESET "\n", z->id, cm_para_metros(z->tamanho));
-    } else {
-        printf(COR_PRETA "%d [BLACK] %.2lf" COR_RESET "\n", z->id, cm_para_metros(z->tamanho));
-    }
+    // Nó atual
+    printf("%s", prefixo);
+    if (eh_raiz)
+        printf("-- ");
+    else if (eh_esquerdo)
+        printf("\\-- ");
+    else
+        printf("/-- ");
 
-    // 3. Imprime a subárvore ESQUERDA por último (aparece embaixo)
-    if (eh_raiz) {
-        snprintf(novo_prefixo, sizeof(novo_prefixo), "    ");
-    } else {
-        snprintf(novo_prefixo, sizeof(novo_prefixo), "%s%s", prefixo, eh_esquerdo ? "    " : "│   ");
+    printf("%d [%s] %.2f\n",
+           z->id,
+           (z->cor == VERMELHO) ? "RED" : "BLACK",
+           z->tamanho / 100.0);
+
+    // Subárvore esquerda (impressa abaixo)
+    if (z->esq != a->nil)
+    {
+        snprintf(novo_prefixo, sizeof(novo_prefixo), "%s%s",
+                 prefixo, (eh_raiz ? "   " : (eh_esquerdo ? "    " : "|   ")));
+        imprimir_mapa_aux(a, z->esq, novo_prefixo, 1, 0);
     }
-    imprimir_mapa_aux(a, z->esq, novo_prefixo, 1, 0);
 }
-
 void imprimir_mapa(struct Arvore *a)
 {
-    if (a->raiz == a->nil) {
-        printf("(Arvore vazia)\n");
+    if (a == NULL || a->raiz == a->nil)
+    {
+        printf("(arvore vazia)\n");
         return;
     }
+
     imprimir_mapa_aux(a, a->raiz, "", 0, 1);
+}
+struct No *encontrar_sucessor(struct Arvore *a, int posi)
+{
+    struct No *atual = a->raiz;
+    struct No *proximo = NULL;
+    while (atual != NULL && atual != a->nil)
+    {
+        if (atual->posi > posi)
+        {
+            proximo = atual;
+            atual = atual->esq;
+        }
+        else
+            atual = atual->dir;
+    }
+    return proximo;
+}
+struct No *encontrar_antecessor(struct Arvore *a, int posi)
+{
+    struct No *atual = a->raiz;
+    struct No *anterior = NULL;
+    while (atual != NULL && atual != a->nil)
+    {
+        if (atual->posi < posi)
+        {
+            anterior = atual;
+            atual = atual->dir;
+        }
+        else
+            atual = atual->esq;
+    }
+
+    return anterior;
 }

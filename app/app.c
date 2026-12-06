@@ -94,7 +94,7 @@ int main()
         case 4:
             fluxo_listar_tabela();
             println("");
-            imprimir_mapa(arvore_vagas);
+            imprimir_mapa(arvore_via);
             break;
 
         case 5:

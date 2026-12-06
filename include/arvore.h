@@ -1,5 +1,6 @@
 #ifndef ARVORE_H
 #define ARVORE_H
+
 typedef enum {
     VERMELHO,
     PRETO
@@ -67,7 +68,7 @@ void percurso_ordem(struct Arvore *a, struct No *z);
 void imprimir_mapa_aux(struct Arvore *a, struct No *z, char *prefixo, int eh_esquerdo, int eh_raiz);
 
 /**
- * @brief Exibe o mapa visual lateral da árvore no terminal.
+ * @brief Exibe o mapa visual lateral da árvore.
  * @param a Árvore rubro-negra.
  */
 void imprimir_mapa(struct Arvore *a);
@@ -164,9 +165,8 @@ struct No *inicializar_no(int id, int tamanho, int posi);
  * @param raiz Nó raiz da árvore.
  * @param nil Nó sentinela da árvore.
  * @param posi Posição inicial de referência.
- * @param melhor_encontro Ponteiro onde será salvo o vizinho encontrado.
  */
-void vizinho_esquerdo(struct No *raiz, struct No *nil, int posi, struct No **melhor_encontro);
+struct No *vizinho_esquerdo(struct No *raiz, struct No *nil, int posi);
 
 // Rotações
 
@@ -184,4 +184,19 @@ void rot_esquerda(struct Arvore *a, struct No *x);
  */
 void rot_direita(struct Arvore *a, struct No *x);
 
+/**
+ * @brief Busca o nó imediatamente posterior (vizinho direito na via) a partir de uma posição.
+ * @param a Ponteiro para a árvore rubro-negra da via.
+ * @param posi Posição de referência na via (em cm).
+ * @return Ponteiro para o nó com a menor posição maior que posi, ou NULL se não existir.
+ */
+struct No *encontrar_sucessor(struct Arvore *a, int posi);
+
+/**
+ * @brief Busca o nó imediatamente anterior (vizinho esquerdo na via) a partir de uma posição.
+ * @param a Ponteiro para a árvore rubro-negra da via.
+ * @param posi Posição de referência na via (em cm).
+ * @return Ponteiro para o nó com a maior posição menor que posi, ou NULL se não existir.
+ */
+struct No *encontrar_antecessor(struct Arvore *a, int posi);
 #endif

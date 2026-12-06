@@ -36,14 +36,7 @@ void estacionar_carro(int id, int tamanho)
             no_livre_via->id = id;
             no_livre_via->tamanho = tamanho;
         }
-
         remover_no_arvore(arvore_vagas, vaga_livre);
-
-        struct No *trecho_ocupado = (struct No *)malloc(sizeof(struct No));
-        trecho_ocupado->id = id;
-        trecho_ocupado->tamanho = tamanho;
-        trecho_ocupado->posi = pos_inicio;
-        inserir_no_via(arvore_via, trecho_ocupado);
 
         if (tam_vaga > tamanho)
         {
@@ -53,13 +46,7 @@ void estacionar_carro(int id, int tamanho)
             inserir_no_vaga(arvore_vagas, inicializar_no(-1, tam_sobra, pos_sobra));
         }
 
-        struct Carro novo_c;
-        novo_c.id = id;
-        novo_c.tamanho = tamanho;
-        novo_c.estacionado = true;
-        novo_c.posi_estacionado = pos_inicio;
-
-        if (!inserir(novo_c))
+        if (!inserir(inicializar_carro(id, tamanho, true, pos_inicio)))
         {
             println("Ja existe um veiculo com este ID no sistema.");
             return;
@@ -70,19 +57,13 @@ void estacionar_carro(int id, int tamanho)
     else
     {
 
-        struct Carro carro_fila;
-        carro_fila.id = id;
-        carro_fila.tamanho = tamanho;
-        carro_fila.estacionado = false;
-        carro_fila.posi_estacionado = -1;
-
-        if (!inserir(carro_fila))
+        if (!inserir(inicializar_carro(id, tamanho, false, -1)))
         {
             println("Erro ao inserir na fila.");
             return;
         }
 
-        printf("Sem vagas, Veiculo id->%d adicionado a fila de espera.\n", id);
+        printf("Sem vagas, Veiculo %d adicionado a fila de espera.\n", id);
     }
 }
 
@@ -139,4 +120,56 @@ void fluxo_limpar_estacionamento()
 
     inserir_no_vaga(arvore_vagas, inicializar_no(-1, comprimento_total_cm, 0));
     inserir_no_via(arvore_via, inicializar_no(-1, comprimento_total_cm, 0));
+}
+void fluxo_listar_carros()
+{
+    println("===========================================");
+    println("          MAPA DO ESTACIONAMENTO           ");
+    println("===========================================");
+
+    if (comprimento_total_cm <= 0)
+    {
+        println("Estacionamento nao inicializado.");
+        return;
+    }
+
+    int ocupado_cm = 0;
+
+    printf("Via: %.2f m | ", cm_para_metros(comprimento_total_cm));
+    desenhar_trechos_via(arvore_via->raiz, arvore_via->nil, &ocupado_cm);
+    printf("\n");
+
+    double porcentagem_ocupacao = ((double)ocupado_cm / comprimento_total_cm) * 100.0;
+    if (porcentagem_ocupacao > 100.0)
+        porcentagem_ocupacao = 100.0;
+
+    printf("Ocupacao: %.2f%%\n", porcentagem_ocupacao);
+    println("-------------------------------------------");
+
+    println("Registro:");
+    int total = 0;
+    for (int i = 0; i < 11; i++)
+    {
+        struct No_Carro *atual = tabela[i];
+        while (atual != NULL)
+        {
+            total++;
+            printf("ID: %d | Tamanho: %.2f m | Status: %s", atual->carro.id, cm_para_metros(atual->carro.tamanho), atual->carro.estacionado == true ? "ESTACIONADO" : "NA FILA DE ESPERA");
+
+            if (atual->carro.estacionado)
+            {
+                printf(" | Posicao: %.2f m\n", cm_para_metros(atual->carro.posi_estacionado));
+            }
+            else
+            {
+                printf("\n");
+            }
+            atual = atual->prox;
+        }
+    }
+    if (total == 0)
+    {
+        println("nenhum carro.");
+    }
+    println("===========================================");
 }
