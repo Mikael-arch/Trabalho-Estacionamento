@@ -2,7 +2,7 @@
 Esse trabalho realizado em C se trata de uma atividade com o problema de um estacionamento.
 
 # Modo de funcionamento
-o Makefile possui a estrutura para estar executando tanto por windows quanto por linux.
+O Makefile possui a estrutura para estar executando tanto por windows quanto por linux.
 
 "make" ou "make all" realiza toda operação de criação do dos objetos de tipo abstrato de dados e compilação da aplicação.
 
