@@ -9,7 +9,7 @@ extern struct Arvore *arvore_vagas;
 extern struct No_Carro *tabela_hash[11];
 extern int comprimento_total_cm;
 
-void Mesclar_vaga(struct No *esq, struct No *dir, int posi_final, int tam_final)
+void Mesclar_vaga(struct No *esq, struct No *dir, int posi, int tam)
 {
     if (esq != NULL && esq != arvore_via->nil && esq->id == -1)
     {
@@ -20,8 +20,8 @@ void Mesclar_vaga(struct No *esq, struct No *dir, int posi_final, int tam_final)
             remover_no_arvore(arvore_vagas, vaga_esq);
 
         remover_no_arvore(arvore_via, esq);
-        posi_final = esq_posi;
-        tam_final += esq_tam;
+        posi = esq_posi;
+        tam += esq_tam;
     }
     if (dir != NULL && dir != arvore_via->nil && dir->id == -1)
     {
@@ -32,13 +32,13 @@ void Mesclar_vaga(struct No *esq, struct No *dir, int posi_final, int tam_final)
             remover_no_arvore(arvore_vagas, vaga_dir);
 
         remover_no_arvore(arvore_via, dir);
-        tam_final += dir_tam;
+        tam += dir_tam;
     }
-    inserir_no_via(arvore_via, inicializar_no(-1, tam_final, posi_final));
-    inserir_no_vaga(arvore_vagas, inicializar_no(-1, tam_final, posi_final));
+    inserir_no_via(arvore_via, inicializar_no(-1, tam, posi));
+    inserir_no_vaga(arvore_vagas, inicializar_no(-1, tam, posi));
 }
 
-void verificar_fila_de_espera()
+void verificar_fila()
 {
     for (int i = 0; i < 11; i++)
     {
@@ -107,10 +107,10 @@ void fluxo_remover_carro()
 
     if (atual->estacionado)
     {
-        int posi_final = atual->posi_estacionado;
-        int tam_final = atual->tamanho;
+        int posi = atual->posi_estacionado;
+        int tam = atual->tamanho;
 
-        struct No *no_carro = buscar_no_via(arvore_via->raiz, arvore_via->nil, posi_final);
+        struct No *no_carro = buscar_no_via(arvore_via->raiz, arvore_via->nil, posi);
         if (no_carro != NULL && no_carro != arvore_via->nil)
         {
             struct No *esq = encontrar_antecessor(arvore_via, no_carro->posi);
@@ -118,7 +118,7 @@ void fluxo_remover_carro()
 
             remover_no_arvore(arvore_via, no_carro);
 
-            Mesclar_vaga(esq, dir, posi_final, tam_final);
+            Mesclar_vaga(esq, dir, posi, tam);
         }
         printf("Veiculo %d removido da via\n", id);
     }
@@ -133,5 +133,5 @@ void fluxo_remover_carro()
         println("erro na remocao do carro na tabela");
     }
 
-    verificar_fila_de_espera();
+    verificar_fila();
 }

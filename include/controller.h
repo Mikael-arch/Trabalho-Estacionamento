@@ -21,6 +21,12 @@ void fluxo_remover_carro();
  */
 void verificar_fila_de_espera();
 
-void Mesclar_vaga(int posi_final, int tam_final);
-
+/**
+ * @brief Funde o espaço liberado por um veículo com as vagas livres adjacentes e insere o bloco unificado nas árvores da via e de vagas.
+ * @param esq Ponteiro para o nó vizinho à esquerda na árvore da via (pode ser NULL ou nil).
+ * @param dir Ponteiro para o nó vizinho à direita na árvore da via (pode ser NULL ou nil).
+ * @param posi Posição inicial do espaço liberado na via (em cm).
+ * @param tam Comprimento inicial do espaço liberado (em cm).
+ */
+void Mesclar_vaga(struct No *esq, struct No *dir, int posi, int tam);
 #endif

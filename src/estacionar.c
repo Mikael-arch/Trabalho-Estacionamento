@@ -76,8 +76,7 @@ void fluxo_adicionar_carro()
     println("===========================================");
 
     println("Informe o ID do carro (numero inteiro): ");
-    fflush(stdout);
-    if (scanf("%d", &id) != 1 || id < 0)
+    if (scanf("%d", &id) < 1 || id < 1)
     {
         limpar_buffer();
         println("id invalido.");
@@ -85,11 +84,9 @@ void fluxo_adicionar_carro()
     }
     limpar_buffer();
 
+    double tamanho = 0;
     printf("Informe o tamanho do carro em metros: ");
-    fflush(stdout);
-
-    double tamanho_metros;
-    if (scanf("%lf", &tamanho_metros) != 1 || tamanho_metros <= 0)
+    if (scanf("%lf", &tamanho) < 1 || tamanho < 1)
     {
         limpar_buffer();
         println("Tamanho invalido.");
@@ -97,7 +94,7 @@ void fluxo_adicionar_carro()
     }
     limpar_buffer();
 
-    tamanho_cm = conversor_cm(tamanho_metros);
+    tamanho_cm = conversor_cm(tamanho);
 
     fflush(stdout);
 
