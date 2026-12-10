@@ -7,7 +7,6 @@
 #include "tabela.h"
 #include "estacionar.h"
 
-
 struct Arvore *arvore_via = NULL;
 struct Arvore *arvore_vagas = NULL;
 struct No_Carro *tabela[11];
@@ -84,7 +83,7 @@ int main()
             break;
 
         case 2:
-            // fluxo_popular_carros();
+            fluxo_popular_carros();
             break;
 
         case 3:

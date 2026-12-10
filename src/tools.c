@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include "tools.h"
 #include "arvore.h"
+#include <time.h>
+#include <stdlib.h>
 
 void limpar_buffer()
 {
@@ -42,4 +44,9 @@ void desenhar_trechos_via(struct No *raiz, struct No *nil, int *espaco_ocupado)
     }
 
     desenhar_trechos_via(raiz->dir, nil, espaco_ocupado);
+}
+double sortear_tamanho(double min, double max)
+{
+    double escala = (double)rand() / (double)RAND_MAX;
+    return min + escala * (max - min);
 }

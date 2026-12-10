@@ -26,5 +26,8 @@ void fluxo_limpar_estacionamento();
  * @brief Exibe mapa do estacionamento.
  */
 void fluxo_listar_carros();
-
+/**
+ * @brief Exibe um Menu para preencher o estacionamento com uma qunatidade de carros desejada.
+ */
+void fluxo_popular_carros();
 #endif

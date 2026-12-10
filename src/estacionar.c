@@ -3,6 +3,7 @@
 #include "arvore.h"
 #include "tools.h"
 #include "tabela.h"
+#include <time.h>
 
 extern struct Arvore *arvore_via;
 extern struct Arvore *arvore_vagas;
@@ -169,4 +170,62 @@ void fluxo_listar_carros()
         println("nenhum carro.");
     }
     println("===========================================");
+}
+void fluxo_popular_carros()
+{
+    srand((unsigned int)time(NULL));
+    int quanti;
+    int max = 100;
+    double tam_min = 1;
+    double tam_max = 10;
+    println("===========================================");
+    println("         POPULAR O ESTACIONAMENTO          ");
+    println("===========================================");
+
+    println("digite a quantidade de carros para popular:");
+    scanf("%d", &quanti);
+
+    if (quanti < 1 && quanti > 10)
+    {
+        limpar_buffer();
+        println("quantidade inferior a 1 e superior a 10");
+        return;
+    }
+    int *sortear_id = calloc(quanti, sizeof(int));
+    double *sortear_tam = calloc(quanti, sizeof(double));
+    int loop = 0;
+
+    while (loop < quanti)
+    {
+        int gerado = 1 + rand() % (max);
+        double tam_gerado = sortear_tamanho(tam_min, tam_max);
+        bool veri = false;
+        bool veri_tam = false;
+
+        for (int j = 0; j < loop; j++)
+        {
+            if (sortear_id[j] == gerado)
+            {
+                veri = true;
+                break;
+            }
+            if (sortear_tam[j] == tam_gerado)
+            {
+                veri_tam = true;
+                break;
+            }
+        }
+        if (!veri && !veri_tam)
+        {
+            sortear_id[loop] = gerado;
+            sortear_tam[loop] = tam_gerado;
+
+            loop++;
+        }
+    }
+    for (int i = 0; i < quanti; i++)
+    {
+        estacionar_carro(sortear_id[i], conversor_cm(sortear_tam[i]));
+    }
+    printf("estacionamento populado com %d carros\n", quanti);
 }

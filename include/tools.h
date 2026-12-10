@@ -41,5 +41,12 @@ double calcular_fator_carga(int quanti);
  * @param espaco_ocupado Ponteiro para o acumulador de espaço ocupado em centímetros.
  */
 void desenhar_trechos_via(struct No *raiz, struct No *nil, int *espaco_ocupado);
-
+/**
+ * @brief Gera um valor aleatório no intervalo [min, max].
+ *
+ * @param min Limite inferior.
+ * @param max Limite superior.
+ * @return double Valor sorteado entre min e max (inclusive).
+ */
+double sortear_tamanho(double min, double max);
 #endif
